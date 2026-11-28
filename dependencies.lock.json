@@ -1,0 +1,844 @@
+{
+  "schema_version": 1,
+  "components": [
+    {
+      "name": "sysgen",
+      "role": "MVS/CE base build (Sysgen); also carries IBM distribution tapes, see ibm-mvs38j-distribution",
+      "source_url": "https://github.com/MVS-sysgen/sysgen",
+      "commit": "4746195d33d9810bb9dfb0e8a3064a33efbb0559",
+      "version": "main@2026-11-17 (no release tag chosen)",
+      "tag": null,
+      "artifacts": [],
+      "license_spdx": "UNRESOLVED",
+      "license_evidence": "no LICENSE/COPYING at commit; README has no license statement (grep 2026-11-26)",
+      "redistribution": "UNRESOLVED",
+      "patches": [
+        "planned: upstream/sysgen/MANIFEST.md P-01 (pin MVP ref)"
+      ],
+      "pinned_by": "OSE-002 base pin (HEAD of main on 2026-11-26)",
+      "verified_date": "2026-11-26",
+      "verified_by": "OSE-002 (coordinator session, high tier)",
+      "notes": "Pins its mvslovers products with sha256 in mvslovers.conf. Does not pin Hercules (README l.10 '>= 4.5' only) or MVP (sysgen.py l.2734)."
+    },
+    {
+      "name": "ibm-mvs38j-distribution",
+      "role": "IBM MVS 3.7 starter system and MVS 3.8j distribution tapes, plus usermod and PTF tapes (sysgen tape/)",
+      "source_url": "https://github.com/MVS-sysgen/sysgen/tree/4746195d33d9810bb9dfb0e8a3064a33efbb0559/tape",
+      "commit": "4746195d33d9810bb9dfb0e8a3064a33efbb0559",
+      "version": "as bundled in sysgen tape/ (44 MB)",
+      "tag": null,
+      "artifacts": [],
+      "license_spdx": "UNRESOLVED",
+      "license_evidence": "tape/README.md: downloaded from jaymoseley.com installMVS; origin 'CBT MVS Utilitys Tape CD-ROM 5 dated 2000-12-6'. No rights statement.",
+      "redistribution": "UNRESOLVED",
+      "patches": [],
+      "pinned_by": "sysgen@4746195d tape/ (md5 lists vs2DistributionTapes.md5sums, vs2starter.md5sums)",
+      "verified_date": "2026-11-26",
+      "verified_by": "OSE-002 (coordinator session, high tier)",
+      "notes": "OSE must not redistribute these or images built from them until the human resolves rights (spec section 2). Commonly described as public domain; not verified."
+    },
+    {
+      "name": "mvp",
+      "role": "MVS/CE package manager; packages are bundled in the repo (packages/)",
+      "source_url": "https://github.com/MVS-sysgen/MVP",
+      "commit": "4c004a599f6a49442fade63cdb3cc3a9e0fdf58a",
+      "version": "main@2026-11-17",
+      "tag": null,
+      "artifacts": [],
+      "license_spdx": "UNRESOLVED",
+      "license_evidence": "no LICENSE/COPYING at commit; README has no license statement",
+      "redistribution": "UNRESOLVED",
+      "patches": [
+        "upstream/mvp/MANIFEST.md P-02 (offline UPDATE without git pull; OSE-014, ADR-0007 proposed)"
+      ],
+      "pinned_by": "OSE-002 (sysgen clones MVP unpinned; enforcing this pin needs sysgen patch P-01)",
+      "verified_date": "2026-11-26",
+      "verified_by": "OSE-002 rework after review (coordinator session, high tier)",
+      "notes": "sysgen git_clone() runs 'git pull --ff-only' on an existing clone without ref (sysgen.py l.3247), so a pre-staged detached checkout fails. A wrapper cannot pin it without P-01. The packages that sysgen installs are inventoried as separate mvp-pkg-* entries (review finding 1). Pin enforced end to end (OSE-003 acceptance test 7, 2026-11-26): pins.py check-clone and check-mvp-packages OK before and after a real sysgen run (artifacts/evidence/ose-003/pins-pre.txt, pins-post.txt); patched sysgen reused the pre-staged clone at the pin (sysgen.log: 'git clone target /work/sysgen/temp/RAKF exists, checking out 941b07dc...' and '.../MVSCE/MVP exists, checking out 4c004a59...'); negative run with [mvp] commit 0000...0000 stopped in step 9 before the MVP install ('reference is not a tree', sysgen rc 1). pending_enforcement entry removed."
+    },
+    {
+      "name": "hercules",
+      "role": "S/370 emulator (SDL Hyperion)",
+      "source_url": "https://github.com/SDL-Hercules-390/hyperion",
+      "commit": "ee86c4de066fcdb2ec898a157ff4c687c5f01ce2",
+      "version": "4.9.1",
+      "tag": "Release_4.9.1",
+      "artifacts": [],
+      "license_spdx": "UNRESOLVED",
+      "license_evidence": "COPYRIGHT@ee86c4de: 'Hercules may be distributed under the terms of the Q Public License Version 1.0'. LICENSES/ at the pin also holds crypto.LICENSE.txt, decnumber.ICU-license.html, herclic.html, softfloat.LICENSE.txt, telnet.LICENSE.txt, none of them read yet.",
+      "redistribution": "UNRESOLVED",
+      "patches": [],
+      "pinned_by": "ADR-0005 (proposed); sysgen requires >= 4.5 (README l.10)",
+      "verified_date": "2026-11-26",
+      "verified_by": "OSE-002 rework after review (coordinator session, high tier)",
+      "notes": "Built from source on the host; OSE does not plan to redistribute binaries. Candidate expression: QPL-1.0 plus the bundled component licenses. Conditions not reviewed (licensing note Q6)."
+    },
+    {
+      "name": "hercules-helper",
+      "role": "host build script for SDL Hercules (recommended by sysgen README l.107)",
+      "source_url": "https://github.com/wrljet/hercules-helper",
+      "commit": "c2450a8d264db2e81cff2f7eb6fa7699b2ed89b5",
+      "version": "0.9.9",
+      "tag": "v0.9.9",
+      "artifacts": [],
+      "license_spdx": "MIT",
+      "license_evidence": "LICENSE@c2450a8d",
+      "redistribution": "permitted",
+      "patches": [],
+      "pinned_by": "ADR-0005 (proposed)",
+      "verified_date": "2026-11-26",
+      "verified_by": "OSE-002 (coordinator session, high tier)",
+      "notes": "Not executed. ADR-0006 (accepted 2026-11-27) builds Hercules directly at the pinned commit with its in-tree external libraries, because the helper clones those packages from their default branches. Kept as provenance for the Debian build-package list in scripts/host/hercules-image.sh."
+    },
+    {
+      "name": "rakf",
+      "role": "security manager (authoritative identity, SVC 244)",
+      "source_url": "https://github.com/mvslovers/RAKF",
+      "commit": "941b07dc19adb7a1a153caaeba96b659ff2ad3e0",
+      "version": "2.1.0",
+      "tag": "v2.1.0",
+      "artifacts": [],
+      "license_spdx": "UNRESOLVED",
+      "license_evidence": "LICENSE@941b07dc: 'COPYRIGHT (C) 1991 BY CRAIG J. YASUNA. ALL RIGHTS RESERVED ... MUST NOT BE SOLD, GIVEN, OR OTHERWISE DISTRIBUTED TO ANY OTHER COMPANY WITHOUT THE PRIOR WRITTEN PERMISSION ... NOT PUBLIC-DOMAIN ... permission that it be distributed on the CBT MVS MODS TAPE', plus 2011 author e-mail consenting to continued distribution",
+      "redistribution": "UNRESOLVED",
+      "patches": [],
+      "pinned_by": "sysgen@4746195d mvslovers.conf [rakf] ref = v2.1.0 (installed by git clone, sysgen.py l.2113)",
+      "verified_date": "2026-11-26",
+      "verified_by": "OSE-002 (coordinator session, high tier)",
+      "notes": "sysgen README l.184 says v2.0.0 (stale). mvslovers.conf, which the code reads, says v2.1.0. MVS-sysgen/RAKF redirects here. OSE must not ship RAKF patches or copies without a rights decision. Pin enforced end to end (OSE-003 acceptance test 7, 2026-11-26): pins.py check-clone and check-mvp-packages OK before and after a real sysgen run (artifacts/evidence/ose-003/pins-pre.txt, pins-post.txt); patched sysgen reused the pre-staged clone at the pin (sysgen.log: 'git clone target /work/sysgen/temp/RAKF exists, checking out 941b07dc...' and '.../MVSCE/MVP exists, checking out 4c004a59...'); negative run with [mvp] commit 0000...0000 stopped in step 9 before the MVP install ('reference is not a tree', sysgen rc 1). pending_enforcement entry removed."
+    },
+    {
+      "name": "brexx370",
+      "role": "BREXX/370 REXX interpreter and ZMG0001 TSO integration usermod",
+      "source_url": "https://github.com/mvslovers/brexx370",
+      "commit": "5aabe493bcc67516f8a25b3f6e0ec82ce9302908",
+      "version": "3.1.0",
+      "tag": "v3.1.0",
+      "artifacts": [
+        {
+          "url": "https://github.com/mvslovers/brexx370/releases/download/v3.1.0/brexx370-3.1.0-dist.tar.gz",
+          "sha256": "8a538d246c2a925a6202ebb1a2d21baed959fbb89175bcdbbc275455228c003a"
+        },
+        {
+          "url": "https://github.com/mvslovers/brexx370/releases/download/v3.1.0/ZMG0001.xmit",
+          "sha256": "d3a0ed8f0c18cbfea6b9bf59a27485e1eb837d8b613cc0172a185020bda7bc64"
+        },
+        {
+          "url": "https://github.com/mvslovers/brexx370/releases/download/v3.1.0/ZMG0001.zip",
+          "sha256": "cb6163afa09a5bc153e3070edf419030de3b456be9e1834b551a6865c7715ba7"
+        }
+      ],
+      "license_spdx": "UNRESOLVED",
+      "license_evidence": "COPYING@5aabe493 is the GNU GPL v2 text; README.md l.123-132: 'licensed under the GNU General Public License, version 2 (GPL-2.0)'; bundled fss/, src/rxtso.c, inc/rxtso.h New BSD (Tommy Sprinkle), map/ MIT, regex/ Unlicense. 'only' vs 'or later' not stated in the material read; per-file headers not read.",
+      "redistribution": "UNRESOLVED",
+      "patches": [],
+      "pinned_by": "sysgen@4746195d mvslovers.conf [brexx370], [zmg0001]",
+      "verified_date": "2026-11-26",
+      "verified_by": "OSE-002 rework after review (coordinator session, high tier)",
+      "notes": "Annotated tag object ce2e535e; commit shown. Candidate expression for the human: GPL-2.0-only AND BSD-3-Clause AND MIT AND Unlicense (unverified)."
+    },
+    {
+      "name": "ufsd",
+      "role": "UFS filesystem server STC and libufs client library",
+      "source_url": "https://github.com/mvslovers/ufsd",
+      "commit": "1a63bf52fe51a276757b9062aa4072cb17a62762",
+      "version": "1.5.2",
+      "tag": "v1.5.2",
+      "artifacts": [
+        {
+          "url": "https://github.com/mvslovers/ufsd/releases/download/v1.5.2/ufsd-1.5.2-dist.tar.gz",
+          "sha256": "4d3f656a91403e8b356d665e41839f13a20b375599d8c1c71062d073b1da3218"
+        }
+      ],
+      "license_spdx": "MIT",
+      "license_evidence": "LICENSE@1a63bf52",
+      "redistribution": "permitted",
+      "patches": [],
+      "pinned_by": "sysgen@4746195d mvslovers.conf [ufsd]",
+      "verified_date": "2026-11-26",
+      "verified_by": "OSE-002 rework after review (coordinator session, high tier)",
+      "notes": "Built with cc370 1.6.3, libc370 2.25.1, mbt 3.0 (mbt.toml@1a63bf52). HEAD f0a5dd98 is newer; OSE-005 audits this tag, not HEAD. ufsd README says the on-disk format code was 'originally contributed to The NetBSD Foundation by UCHIYAMA Yasushi'; whether BSD notices must be kept alongside MIT has not been checked (licensing note Q7)."
+    },
+    {
+      "name": "ftpd",
+      "role": "FTP server (alternate UFS access path)",
+      "source_url": "https://github.com/mvslovers/ftpd",
+      "commit": "b079ced670044dc76fad2ee033296b569019e4f2",
+      "version": "1.3.4",
+      "tag": "v1.3.4",
+      "artifacts": [
+        {
+          "url": "https://github.com/mvslovers/ftpd/releases/download/v1.3.4/ftpd-1.3.4-dist.tar.gz",
+          "sha256": "0d6811657572b585552f6a2b2572985ff203dd2778ae98561c3618d59a741c85"
+        }
+      ],
+      "license_spdx": "MIT",
+      "license_evidence": "LICENSE@b079ced6",
+      "redistribution": "permitted",
+      "patches": [],
+      "pinned_by": "sysgen@4746195d mvslovers.conf [ftpd]",
+      "verified_date": "2026-11-26",
+      "verified_by": "OSE-002 (coordinator session, high tier)",
+      "notes": "Annotated tag object c17a07ff; commit shown."
+    },
+    {
+      "name": "httpd",
+      "role": "HTTP server hosting mvsMF (alternate UFS access path)",
+      "source_url": "https://github.com/mvslovers/httpd",
+      "commit": "717d8d9db18123ff66aedf66c74437bd8b95845c",
+      "version": "4.5.1",
+      "tag": "v4.5.1",
+      "artifacts": [
+        {
+          "url": "https://github.com/mvslovers/httpd/releases/download/v4.5.1/httpd-4.5.1-dist.tar.gz",
+          "sha256": "2fdf222488f1708443de3e154bc2949b6e976db0321a5f79c8590cfa884eabbd"
+        }
+      ],
+      "license_spdx": "MIT",
+      "license_evidence": "LICENSE@717d8d9d",
+      "redistribution": "permitted",
+      "patches": [],
+      "pinned_by": "sysgen@4746195d mvslovers.conf [httpd]",
+      "verified_date": "2026-11-26",
+      "verified_by": "OSE-002 (coordinator session, high tier)",
+      "notes": "Annotated tag object 0484d0c6. Upstream release has no SHA256SUMS entry; sysgen's hash was computed by sysgen and independently reproduced here."
+    },
+    {
+      "name": "mvsmf",
+      "role": "z/OSMF-style REST API on HTTPD (alternate UFS and dataset access path)",
+      "source_url": "https://github.com/mvslovers/mvsmf",
+      "commit": "b094629d447844a8fc1dff8e64fef99aa957a489",
+      "version": "1.4.1",
+      "tag": "v1.4.1",
+      "artifacts": [
+        {
+          "url": "https://github.com/mvslovers/mvsmf/releases/download/v1.4.1/mvsmf-1.4.1-dist.tar.gz",
+          "sha256": "4bebd2e2ad92286181981d62034981d01e1606e3794f63fdc79fb5560afa47c2"
+        }
+      ],
+      "license_spdx": "MIT",
+      "license_evidence": "LICENSE@b094629d",
+      "redistribution": "permitted",
+      "patches": [],
+      "pinned_by": "sysgen@4746195d mvslovers.conf [mvsmf]",
+      "verified_date": "2026-11-26",
+      "verified_by": "OSE-002 (coordinator session, high tier)",
+      "notes": "Annotated tag object b6d15236. Hash not in upstream SHA256SUMS; reproduced here."
+    },
+    {
+      "name": "sdsf",
+      "role": "SDSF-like spool browser",
+      "source_url": "https://github.com/mvslovers/sdsf",
+      "commit": "cfb1b02b33afbdc9d0ca1dace5808198d365ba2a",
+      "version": "1.2.0",
+      "tag": "v1.2.0",
+      "artifacts": [
+        {
+          "url": "https://github.com/mvslovers/sdsf/releases/download/v1.2.0/sdsf-1.2.0-dist.tar.gz",
+          "sha256": "b5cfd729d245c3ad779a08b72d55d5ddace35a3650dda1f308c7d1f4e2340b42"
+        }
+      ],
+      "license_spdx": "UNRESOLVED",
+      "license_evidence": "no LICENSE/COPYING at commit; README has no license statement; dist tarball has no license file",
+      "redistribution": "UNRESOLVED",
+      "patches": [],
+      "pinned_by": "sysgen@4746195d mvslovers.conf [sdsf]",
+      "verified_date": "2026-11-26",
+      "verified_by": "OSE-002 (coordinator session, high tier)",
+      "notes": ""
+    },
+    {
+      "name": "ufsd-utils",
+      "role": "host tool that builds UFS disk images (sysgen step 12a); not installed on MVS",
+      "source_url": "https://github.com/mvslovers/ufsd-utils",
+      "commit": "78a1c8af82a463cc7d5a5f639bb40db11046c330",
+      "version": "1.0.1",
+      "tag": "v1.0.1",
+      "artifacts": [
+        {
+          "url": "https://github.com/mvslovers/ufsd-utils/releases/download/v1.0.1/ufsd-utils-linux-amd64.tar.gz",
+          "sha256": "dba81bbe80f3011f9e05aada7d7efcb67ccb19591da8db7e28443d14e459ac36"
+        }
+      ],
+      "license_spdx": "UNRESOLVED",
+      "license_evidence": "README.md@78a1c8af 'License: MIT' (l.71-73); no LICENSE file in repo",
+      "redistribution": "UNRESOLVED",
+      "patches": [],
+      "pinned_by": "sysgen@4746195d mvslovers.conf [ufsd-utils] sha256-linux-amd64",
+      "verified_date": "2026-11-26",
+      "verified_by": "OSE-002 rework after review (coordinator session, high tier)",
+      "notes": "Precompiled Go binary run on the build host. A linux-arm64 asset is also pinned upstream but was not downloaded. MIT is declared without license text, so attribution terms are unclear. Rework: README declares MIT but no license text exists at the pin, so per ADR-0004 section 6 the value is UNRESOLVED."
+    },
+    {
+      "name": "cc370",
+      "role": "host C cross compiler (GCC 3.4.6 derived), assembler and linker for S/370",
+      "source_url": "https://github.com/mvslovers/cc370",
+      "commit": "802dde1c43360b55c0d6ef371986e3b3f2fed0bb",
+      "version": "1.6.3",
+      "tag": "v1.6.3",
+      "artifacts": [],
+      "license_spdx": "UNRESOLVED",
+      "license_evidence": "COPYING@802dde1c is the GNU GPL v2 text; source headers (GCC 3.4.6 lineage, historically 'version 2, or (at your option) any later version') not read at the pin; runtime/libgcc exception status not determined",
+      "redistribution": "UNRESOLVED",
+      "patches": [],
+      "pinned_by": "ADR-0005 (proposed): the toolchain ufsd 1.5.2 was built with (ufsd mbt.toml@1a63bf52)",
+      "verified_date": "2026-11-26",
+      "verified_by": "OSE-002 rework after review (coordinator session, high tier)",
+      "notes": "Annotated tag object a63d9512. Newest tag on 2026-11-26 is also v1.6.3. Whether compiled OSE output carries GPL obligations (libgcc-like support code) is an open question in the licensing note. Rework: SPDX left UNRESOLVED for the same only/or-later gap as brexx370 (consistency with review finding 2)."
+    },
+    {
+      "name": "libc370",
+      "role": "C runtime library for MVS 3.8j",
+      "source_url": "https://github.com/mvslovers/libc370",
+      "commit": "fcde4e88b3bebca001355aa3c1dd3c3a633f04af",
+      "version": "2.25.1",
+      "tag": "v2.25.1",
+      "artifacts": [],
+      "license_spdx": "BSD-2-Clause",
+      "license_evidence": "LICENSE@fcde4e88 (Copyright 2016-2025 Michael Dean Rayborn, 2026 Mike Grossmann; 2-clause BSD text)",
+      "redistribution": "permitted",
+      "patches": [],
+      "pinned_by": "ADR-0005 (proposed): matches the installed ufsd 1.5.2 build ('UFSD005I LIBC370 2.25.1 (FCDE4E8)' per ufsd mbt.toml@1a63bf52)",
+      "verified_date": "2026-11-26",
+      "verified_by": "OSE-002 (coordinator session, high tier)",
+      "notes": "Annotated tag object 82016ba5. The commit prefix FCDE4E8 matches the UFSD banner, an independent cross-check. Newest is v2.29.2 (70e450f5). OSE-012 should diff 2.25.1 to 2.29.2 for POSIX functions."
+    },
+    {
+      "name": "maclib370",
+      "role": "MVS 3.8j SYS1.MACLIB and SYS1.AMODGEN macros as files, searched by as370; required to build libc370 >= 2.8.0 and by cc370 > 1.5.0",
+      "source_url": "https://github.com/mvslovers/maclib370",
+      "commit": "e85286a7cb994eae4003143eba693ab7931b026e",
+      "version": "1.0.0",
+      "tag": "v1.0.0",
+      "artifacts": [],
+      "license_spdx": "UNRESOLVED",
+      "license_evidence": "LICENSE@e85286a7 is MIT and covers only tools/, MANIFEST.tsv and README; README 'Origin and licenses': the IBM macros (maclib/, amodgen/) are not covered and no rights statement is made about them",
+      "redistribution": "UNRESOLVED",
+      "patches": [],
+      "pinned_by": "human approval 2026-11-26 (OSE-004 option a); libc370 sdk/maclib370.json@fcde4e88 accepts >=1.0.0 <2; v1.0.0 is the only tag",
+      "verified_date": "2026-11-26",
+      "verified_by": "OSE-004 (author session, standard tier)",
+      "notes": "Lightweight tag pointing at the commit. Content taken from a TK5 Update 5 system, not MVS/CE, including TK5 usermods (GETMAIN ZP60033 LOC=, WTO, WTOR, GTTERM, STFSMODE, IKTTCAST, IKTTVWA, IHADVA, IEAPMNIP, IEAPPNIP). 'tools/extract.py --verify' re-encodes 1035/1035 members to the EBCDIC SHA-256 in MANIFEST.tsv (RC 0, 2026-11-26). Compatibility of TK5 macro expansions with the pinned MVS/CE must be shown by a guest run (research 2026-11-26-toolchain T-1). Missed by the OSE-002 inventory."
+    },
+    {
+      "name": "mbt",
+      "role": "MVS build tool (host compile, link, package, deploy)",
+      "source_url": "https://github.com/mvslovers/mbt",
+      "commit": "83fdb87697370dae10ad3106a9f961b909d11f0d",
+      "version": "3.0.1",
+      "tag": "v3.0.1",
+      "artifacts": [],
+      "license_spdx": "UNRESOLVED",
+      "license_evidence": "no LICENSE/COPYING at commit; README has no license statement",
+      "redistribution": "UNRESOLVED",
+      "patches": [],
+      "pinned_by": "ADR-0005 (proposed): ufsd mbt.toml@1a63bf52 'mbt = \"3.0\"'; newest 3.0.x is v3.0.1",
+      "verified_date": "2026-11-26",
+      "verified_by": "OSE-002 (coordinator session, high tier)",
+      "notes": "Annotated tag object 60d74845. Newest overall is v3.2.0. Go program (go.mod). Per README, v2+ builds entirely on the host and 'MVS is only touched by make deploy'; the deploy transport is for OSE-004 to establish."
+    },
+    {
+      "name": "mvp-pkg-nje38",
+      "role": "MVP package NJE38 installed during sysgen",
+      "source_url": "https://github.com/MVS-sysgen/MVP/blob/4c004a599f6a49442fade63cdb3cc3a9e0fdf58a/packages/NJE38",
+      "commit": "4c004a599f6a49442fade63cdb3cc3a9e0fdf58a",
+      "version": "2.3.0",
+      "tag": null,
+      "artifacts": [
+        {
+          "url": "https://raw.githubusercontent.com/MVS-sysgen/MVP/4c004a599f6a49442fade63cdb3cc3a9e0fdf58a/packages/NJE38",
+          "sha256": "a626a060cf9a4d6241bbe43e9a16d8ade3bcb42527f2982e3cccb4f38b864d02"
+        }
+      ],
+      "license_spdx": "UNRESOLVED",
+      "license_evidence": "No license text found in the package; desc Homepage https://github.com/moshix/nje38mvs (not read). Maintainer Bob Polmanter.",
+      "redistribution": "UNRESOLVED",
+      "patches": [],
+      "pinned_by": "sysgen jcl/nje38.jcl l.12 (sysgen.py l.2860); version from MVP cache@4c004a59; dependency closure from desc/ Depends:",
+      "verified_date": "2026-11-26",
+      "verified_by": "OSE-002 rework after review (coordinator session, high tier)",
+      "notes": "MVP package type JCL; size 1696693 bytes (git blob, no line-ending conversion). Depends: none."
+    },
+    {
+      "name": "mvp-pkg-ispf",
+      "role": "MVP package ISPF installed during sysgen",
+      "source_url": "https://github.com/MVS-sysgen/MVP/blob/4c004a599f6a49442fade63cdb3cc3a9e0fdf58a/packages/ISPF",
+      "commit": "4c004a599f6a49442fade63cdb3cc3a9e0fdf58a",
+      "version": "2.2.0",
+      "tag": null,
+      "artifacts": [
+        {
+          "url": "https://raw.githubusercontent.com/MVS-sysgen/MVP/4c004a599f6a49442fade63cdb3cc3a9e0fdf58a/packages/ISPF",
+          "sha256": "7259ce5834733cadc3799a5a92a9948c427dd70dcc6cf8efd48de0eb9f6c6c4d"
+        }
+      ],
+      "license_spdx": "UNRESOLVED",
+      "license_evidence": "Members carry 'COPYRIGHT 2021, WALLY MCLAUGHLIN' (decoded cp037 from the XMI). No grant found.",
+      "redistribution": "UNRESOLVED",
+      "patches": [],
+      "pinned_by": "sysgen jcl/ispf.jcl l.12 (sysgen.py l.2881); version from MVP cache@4c004a59; dependency closure from desc/ Depends:",
+      "verified_date": "2026-11-26",
+      "verified_by": "OSE-002 rework after review (coordinator session, high tier)",
+      "notes": "MVP package type XMI; size 944640 bytes (git blob, no line-ending conversion). Depends: REVIEW."
+    },
+    {
+      "name": "mvp-pkg-isptheme",
+      "role": "MVP package ISPTHEME installed during sysgen",
+      "source_url": "https://github.com/MVS-sysgen/MVP/blob/4c004a599f6a49442fade63cdb3cc3a9e0fdf58a/packages/ISPTHEME",
+      "commit": "4c004a599f6a49442fade63cdb3cc3a9e0fdf58a",
+      "version": "1.0",
+      "tag": null,
+      "artifacts": [
+        {
+          "url": "https://raw.githubusercontent.com/MVS-sysgen/MVP/4c004a599f6a49442fade63cdb3cc3a9e0fdf58a/packages/ISPTHEME",
+          "sha256": "1e0a3dade8d39bc8f49a53759539881fbd500d6915812c5cb3d7513bc5ec0151"
+        }
+      ],
+      "license_spdx": "UNRESOLVED",
+      "license_evidence": "desc Homepage https://github.com/MVS-sysgen/SOFTWARE/tree/main/ISPTHEME (not read); embedded members carry Belmontes copyright notices.",
+      "redistribution": "UNRESOLVED",
+      "patches": [],
+      "pinned_by": "sysgen jcl/ispf.jcl l.13; version from MVP cache@4c004a59; dependency closure from desc/ Depends:",
+      "verified_date": "2026-11-26",
+      "verified_by": "OSE-002 rework after review (coordinator session, high tier)",
+      "notes": "MVP package type JCL; size 21830 bytes (git blob, no line-ending conversion). Depends: ISPF DFSPC DALCDS DUCBD CCOMPR FINDSRCH ISPOPT5 ULXL01 WRLDWTCH."
+    },
+    {
+      "name": "mvp-pkg-opnterse",
+      "role": "MVP package OPNTERSE installed during sysgen",
+      "source_url": "https://github.com/MVS-sysgen/MVP/blob/4c004a599f6a49442fade63cdb3cc3a9e0fdf58a/packages/OPNTERSE",
+      "commit": "4c004a599f6a49442fade63cdb3cc3a9e0fdf58a",
+      "version": "0.1.2",
+      "tag": null,
+      "artifacts": [
+        {
+          "url": "https://raw.githubusercontent.com/MVS-sysgen/MVP/4c004a599f6a49442fade63cdb3cc3a9e0fdf58a/packages/OPNTERSE",
+          "sha256": "f53c5642e4d0779c20e3d05a498ef1e26644b0a27838fcd0cc1db4b83d8397c9"
+        }
+      ],
+      "license_spdx": "UNRESOLVED",
+      "license_evidence": "No license or copyright text found (cp037 scan). Maintainer 'Soldier of FORTRAN'; no homepage given.",
+      "redistribution": "UNRESOLVED",
+      "patches": [],
+      "pinned_by": "sysgen jcl/customize.jcl l.13 (step_13_customize); version from MVP cache@4c004a59; dependency closure from desc/ Depends:",
+      "verified_date": "2026-11-26",
+      "verified_by": "OSE-002 rework after review (coordinator session, high tier)",
+      "notes": "MVP package type XMI; size 109112 bytes (git blob, no line-ending conversion). Depends: none."
+    },
+    {
+      "name": "mvp-pkg-review",
+      "role": "MVP package REVIEW installed during sysgen",
+      "source_url": "https://github.com/MVS-sysgen/MVP/blob/4c004a599f6a49442fade63cdb3cc3a9e0fdf58a/packages/REVIEW",
+      "commit": "4c004a599f6a49442fade63cdb3cc3a9e0fdf58a",
+      "version": "52.5",
+      "tag": null,
+      "artifacts": [
+        {
+          "url": "https://raw.githubusercontent.com/MVS-sysgen/MVP/4c004a599f6a49442fade63cdb3cc3a9e0fdf58a/packages/REVIEW",
+          "sha256": "ee3f714a960fc7931b0e24cebb1adaa362a0c40d286ebe40ef73e4a14ff17715"
+        }
+      ],
+      "license_spdx": "UNRESOLVED",
+      "license_evidence": "No license text found (cp037 scan). Maintainer Greg Price; homepage https://www.prycroft6.com.au/REVIEW/ (not read).",
+      "redistribution": "UNRESOLVED",
+      "patches": [],
+      "pinned_by": "dependency of ISPF; version from MVP cache@4c004a59; dependency closure from desc/ Depends:",
+      "verified_date": "2026-11-26",
+      "verified_by": "OSE-002 rework after review (coordinator session, high tier)",
+      "notes": "MVP package type XMI; size 1336320 bytes (git blob, no line-ending conversion). Depends: none."
+    },
+    {
+      "name": "mvp-pkg-dfspc",
+      "role": "MVP package DFSPC installed during sysgen",
+      "source_url": "https://github.com/MVS-sysgen/MVP/blob/4c004a599f6a49442fade63cdb3cc3a9e0fdf58a/packages/DFSPC",
+      "commit": "4c004a599f6a49442fade63cdb3cc3a9e0fdf58a",
+      "version": "1.0",
+      "tag": null,
+      "artifacts": [
+        {
+          "url": "https://raw.githubusercontent.com/MVS-sysgen/MVP/4c004a599f6a49442fade63cdb3cc3a9e0fdf58a/packages/DFSPC",
+          "sha256": "26b822c4c3c839381d5eda3654da6552eeb8737d024ef3247fe1f1c87ec3b2a5"
+        }
+      ],
+      "license_spdx": "UNRESOLVED",
+      "license_evidence": "Package text carries 'Copyright (C) <years> Larry Belmontes, Jr.' with an AS-IS disclaimer, a request to keep the author's name in modified versions, and a reference to the 'MVS 3.8J hobbyist public domain community'. No explicit grant to copy or redistribute.",
+      "redistribution": "UNRESOLVED",
+      "patches": [],
+      "pinned_by": "dependency of ISPTHEME; version from MVP cache@4c004a59; dependency closure from desc/ Depends:",
+      "verified_date": "2026-11-26",
+      "verified_by": "OSE-002 rework after review (coordinator session, high tier)",
+      "notes": "MVP package type JCL; size 112218 bytes (git blob, no line-ending conversion). Depends: MACLIB GETDTE."
+    },
+    {
+      "name": "mvp-pkg-dalcds",
+      "role": "MVP package DALCDS installed during sysgen",
+      "source_url": "https://github.com/MVS-sysgen/MVP/blob/4c004a599f6a49442fade63cdb3cc3a9e0fdf58a/packages/DALCDS",
+      "commit": "4c004a599f6a49442fade63cdb3cc3a9e0fdf58a",
+      "version": "1.0",
+      "tag": null,
+      "artifacts": [
+        {
+          "url": "https://raw.githubusercontent.com/MVS-sysgen/MVP/4c004a599f6a49442fade63cdb3cc3a9e0fdf58a/packages/DALCDS",
+          "sha256": "e19fefbaa8a0e7b99f3b6a115f6a2ee0fc247b107b21f469cac119fc3df70a1f"
+        }
+      ],
+      "license_spdx": "UNRESOLVED",
+      "license_evidence": "Package text carries 'Copyright (C) <years> Larry Belmontes, Jr.' with an AS-IS disclaimer, a request to keep the author's name in modified versions, and a reference to the 'MVS 3.8J hobbyist public domain community'. No explicit grant to copy or redistribute.",
+      "redistribution": "UNRESOLVED",
+      "patches": [],
+      "pinned_by": "dependency of ISPTHEME; version from MVP cache@4c004a59; dependency closure from desc/ Depends:",
+      "verified_date": "2026-11-26",
+      "verified_by": "OSE-002 rework after review (coordinator session, high tier)",
+      "notes": "MVP package type JCL; size 108545 bytes (git blob, no line-ending conversion). Depends: MACLIB GETDTE."
+    },
+    {
+      "name": "mvp-pkg-ducbd",
+      "role": "MVP package DUCBD installed during sysgen",
+      "source_url": "https://github.com/MVS-sysgen/MVP/blob/4c004a599f6a49442fade63cdb3cc3a9e0fdf58a/packages/DUCBD",
+      "commit": "4c004a599f6a49442fade63cdb3cc3a9e0fdf58a",
+      "version": "1.0",
+      "tag": null,
+      "artifacts": [
+        {
+          "url": "https://raw.githubusercontent.com/MVS-sysgen/MVP/4c004a599f6a49442fade63cdb3cc3a9e0fdf58a/packages/DUCBD",
+          "sha256": "c788fc941dd34748ef36eefa835c12cafa36915e29752177ff7ecf96e2f1dd87"
+        }
+      ],
+      "license_spdx": "UNRESOLVED",
+      "license_evidence": "Package text carries 'Copyright (C) <years> Larry Belmontes, Jr.' with an AS-IS disclaimer, a request to keep the author's name in modified versions, and a reference to the 'MVS 3.8J hobbyist public domain community'. No explicit grant to copy or redistribute.",
+      "redistribution": "UNRESOLVED",
+      "patches": [],
+      "pinned_by": "dependency of ISPTHEME; version from MVP cache@4c004a59; dependency closure from desc/ Depends:",
+      "verified_date": "2026-11-26",
+      "verified_by": "OSE-002 rework after review (coordinator session, high tier)",
+      "notes": "MVP package type JCL; size 130201 bytes (git blob, no line-ending conversion). Depends: MACLIB GETDTE."
+    },
+    {
+      "name": "mvp-pkg-ccompr",
+      "role": "MVP package CCOMPR installed during sysgen",
+      "source_url": "https://github.com/MVS-sysgen/MVP/blob/4c004a599f6a49442fade63cdb3cc3a9e0fdf58a/packages/CCOMPR",
+      "commit": "4c004a599f6a49442fade63cdb3cc3a9e0fdf58a",
+      "version": "0.9",
+      "tag": null,
+      "artifacts": [
+        {
+          "url": "https://raw.githubusercontent.com/MVS-sysgen/MVP/4c004a599f6a49442fade63cdb3cc3a9e0fdf58a/packages/CCOMPR",
+          "sha256": "2b3846af07e69d184e48f7e00034665b176544bd7cbb7463716c7a10d1829e2e"
+        }
+      ],
+      "license_spdx": "UNRESOLVED",
+      "license_evidence": "Package text carries 'Copyright (C) <years> Larry Belmontes, Jr.' with an AS-IS disclaimer, a request to keep the author's name in modified versions, and a reference to the 'MVS 3.8J hobbyist public domain community'. No explicit grant to copy or redistribute.",
+      "redistribution": "UNRESOLVED",
+      "patches": [],
+      "pinned_by": "dependency of ISPTHEME; version from MVP cache@4c004a59; dependency closure from desc/ Depends:",
+      "verified_date": "2026-11-26",
+      "verified_by": "OSE-002 rework after review (coordinator session, high tier)",
+      "notes": "MVP package type JCL; size 155434 bytes (git blob, no line-ending conversion). Depends: MACLIB COMPARE PRINTOFF. Version mismatch: MVP cache says 0.9, desc says 1.0; the lock records the cache value, which MVP's installer reads."
+    },
+    {
+      "name": "mvp-pkg-findsrch",
+      "role": "MVP package FINDSRCH installed during sysgen",
+      "source_url": "https://github.com/MVS-sysgen/MVP/blob/4c004a599f6a49442fade63cdb3cc3a9e0fdf58a/packages/FINDSRCH",
+      "commit": "4c004a599f6a49442fade63cdb3cc3a9e0fdf58a",
+      "version": "0.9.11",
+      "tag": null,
+      "artifacts": [
+        {
+          "url": "https://raw.githubusercontent.com/MVS-sysgen/MVP/4c004a599f6a49442fade63cdb3cc3a9e0fdf58a/packages/FINDSRCH",
+          "sha256": "bbb913092008545625c8bbb3cb022e4af596f81c5c82f5cd6c82b894222380d1"
+        }
+      ],
+      "license_spdx": "UNRESOLVED",
+      "license_evidence": "Package text carries 'Copyright (C) <years> Larry Belmontes, Jr.' with an AS-IS disclaimer, a request to keep the author's name in modified versions, and a reference to the 'MVS 3.8J hobbyist public domain community'. No explicit grant to copy or redistribute.",
+      "redistribution": "UNRESOLVED",
+      "patches": [],
+      "pinned_by": "dependency of ISPTHEME; version from MVP cache@4c004a59; dependency closure from desc/ Depends:",
+      "verified_date": "2026-11-26",
+      "verified_by": "OSE-002 rework after review (coordinator session, high tier)",
+      "notes": "MVP package type JCL; size 273108 bytes (git blob, no line-ending conversion). Depends: MACLIB CHKDSN LISTDSJ CUTIL00 VTOC. Version mismatch: MVP cache says 0.9.11, desc says 1.0; the lock records the cache value, which MVP's installer reads."
+    },
+    {
+      "name": "mvp-pkg-ispopt5",
+      "role": "MVP package ISPOPT5 installed during sysgen",
+      "source_url": "https://github.com/MVS-sysgen/MVP/blob/4c004a599f6a49442fade63cdb3cc3a9e0fdf58a/packages/ISPOPT5",
+      "commit": "4c004a599f6a49442fade63cdb3cc3a9e0fdf58a",
+      "version": "0.9",
+      "tag": null,
+      "artifacts": [
+        {
+          "url": "https://raw.githubusercontent.com/MVS-sysgen/MVP/4c004a599f6a49442fade63cdb3cc3a9e0fdf58a/packages/ISPOPT5",
+          "sha256": "85f701ea05a4a4e522474e3751d73345892d72bd64bb30bb83a7a4d0f5789d24"
+        }
+      ],
+      "license_spdx": "UNRESOLVED",
+      "license_evidence": "Package text carries 'Copyright (C) <years> Larry Belmontes, Jr.' with an AS-IS disclaimer, a request to keep the author's name in modified versions, and a reference to the 'MVS 3.8J hobbyist public domain community'. No explicit grant to copy or redistribute.",
+      "redistribution": "UNRESOLVED",
+      "patches": [],
+      "pinned_by": "dependency of ISPTHEME; version from MVP cache@4c004a59; dependency closure from desc/ Depends:",
+      "verified_date": "2026-11-26",
+      "verified_by": "OSE-002 rework after review (coordinator session, high tier)",
+      "notes": "MVP package type JCL; size 571902 bytes (git blob, no line-ending conversion). Depends: MACLIB PUTCARD."
+    },
+    {
+      "name": "mvp-pkg-ulxl01",
+      "role": "MVP package ULXL01 installed during sysgen",
+      "source_url": "https://github.com/MVS-sysgen/MVP/blob/4c004a599f6a49442fade63cdb3cc3a9e0fdf58a/packages/ULXL01",
+      "commit": "4c004a599f6a49442fade63cdb3cc3a9e0fdf58a",
+      "version": "1.1",
+      "tag": null,
+      "artifacts": [
+        {
+          "url": "https://raw.githubusercontent.com/MVS-sysgen/MVP/4c004a599f6a49442fade63cdb3cc3a9e0fdf58a/packages/ULXL01",
+          "sha256": "a7d2c1f39603d81e42970f7e90c57bff090a11ac91fbe0f5f63241c46c45ee9d"
+        }
+      ],
+      "license_spdx": "UNRESOLVED",
+      "license_evidence": "Maintainer Larry Belmontes Jr.; no copyright notice found in the package text.",
+      "redistribution": "UNRESOLVED",
+      "patches": [],
+      "pinned_by": "dependency of ISPTHEME; version from MVP cache@4c004a59; dependency closure from desc/ Depends:",
+      "verified_date": "2026-11-26",
+      "verified_by": "OSE-002 rework after review (coordinator session, high tier)",
+      "notes": "MVP package type JCL; size 148424 bytes (git blob, no line-ending conversion). Depends: none."
+    },
+    {
+      "name": "mvp-pkg-wrldwtch",
+      "role": "MVP package WRLDWTCH installed during sysgen",
+      "source_url": "https://github.com/MVS-sysgen/MVP/blob/4c004a599f6a49442fade63cdb3cc3a9e0fdf58a/packages/WRLDWTCH",
+      "commit": "4c004a599f6a49442fade63cdb3cc3a9e0fdf58a",
+      "version": "0.9",
+      "tag": null,
+      "artifacts": [
+        {
+          "url": "https://raw.githubusercontent.com/MVS-sysgen/MVP/4c004a599f6a49442fade63cdb3cc3a9e0fdf58a/packages/WRLDWTCH",
+          "sha256": "02bc66bdfc3b6634d5dca4bd59f465f86d667f0022bddc470b084fe26e3a2e96"
+        }
+      ],
+      "license_spdx": "UNRESOLVED",
+      "license_evidence": "Package text carries 'Copyright (C) <years> Larry Belmontes, Jr.' with an AS-IS disclaimer, a request to keep the author's name in modified versions, and a reference to the 'MVS 3.8J hobbyist public domain community'. No explicit grant to copy or redistribute. Also based on CBT File 366 (Marvin Shaw).",
+      "redistribution": "UNRESOLVED",
+      "patches": [],
+      "pinned_by": "dependency of ISPTHEME; version from MVP cache@4c004a59; dependency closure from desc/ Depends:",
+      "verified_date": "2026-11-26",
+      "verified_by": "OSE-002 rework after review (coordinator session, high tier)",
+      "notes": "MVP package type JCL; size 56992 bytes (git blob, no line-ending conversion). Depends: MACLIB."
+    },
+    {
+      "name": "mvp-pkg-maclib",
+      "role": "MVP package MACLIB installed during sysgen",
+      "source_url": "https://github.com/MVS-sysgen/MVP/blob/4c004a599f6a49442fade63cdb3cc3a9e0fdf58a/packages/MACLIB",
+      "commit": "4c004a599f6a49442fade63cdb3cc3a9e0fdf58a",
+      "version": "1.0",
+      "tag": null,
+      "artifacts": [
+        {
+          "url": "https://raw.githubusercontent.com/MVS-sysgen/MVP/4c004a599f6a49442fade63cdb3cc3a9e0fdf58a/packages/MACLIB",
+          "sha256": "cc06338b9a28cd6be80e05f5db94588313c118e6b3596f81c17453796b23240c"
+        }
+      ],
+      "license_spdx": "UNRESOLVED",
+      "license_evidence": "Package text quotes the TK4- manual: the distribution 'is put into the public domain without claiming any copyright by the author as far as no third party copyrights are affected'. Contents include macros of mixed and possibly IBM origin.",
+      "redistribution": "UNRESOLVED",
+      "patches": [],
+      "pinned_by": "dependency of DFSPC, DALCDS, DUCBD, CCOMPR, FINDSRCH, ISPOPT5, WRLDWTCH, GETDTE, CHKDSN, LISTDSJ, CUTIL00, PUTCARD; version from MVP cache@4c004a59; dependency closure from desc/ Depends:",
+      "verified_date": "2026-11-26",
+      "verified_by": "OSE-002 rework after review (coordinator session, high tier)",
+      "notes": "MVP package type JCL; size 420758 bytes (git blob, no line-ending conversion). Depends: none."
+    },
+    {
+      "name": "mvp-pkg-getdte",
+      "role": "MVP package GETDTE installed during sysgen",
+      "source_url": "https://github.com/MVS-sysgen/MVP/blob/4c004a599f6a49442fade63cdb3cc3a9e0fdf58a/packages/GETDTE",
+      "commit": "4c004a599f6a49442fade63cdb3cc3a9e0fdf58a",
+      "version": "1.0",
+      "tag": null,
+      "artifacts": [
+        {
+          "url": "https://raw.githubusercontent.com/MVS-sysgen/MVP/4c004a599f6a49442fade63cdb3cc3a9e0fdf58a/packages/GETDTE",
+          "sha256": "2ab07cf41b25afb14ffe240ada4453f48fb787f33ddc3a7cfd947a418f00ac40"
+        }
+      ],
+      "license_spdx": "UNRESOLVED",
+      "license_evidence": "Package text carries 'Copyright (C) <years> Larry Belmontes, Jr.' with an AS-IS disclaimer, a request to keep the author's name in modified versions, and a reference to the 'MVS 3.8J hobbyist public domain community'. No explicit grant to copy or redistribute.",
+      "redistribution": "UNRESOLVED",
+      "patches": [],
+      "pinned_by": "dependency of DFSPC, DALCDS, DUCBD; version from MVP cache@4c004a59; dependency closure from desc/ Depends:",
+      "verified_date": "2026-11-26",
+      "verified_by": "OSE-002 rework after review (coordinator session, high tier)",
+      "notes": "MVP package type JCL; size 125570 bytes (git blob, no line-ending conversion). Depends: MACLIB."
+    },
+    {
+      "name": "mvp-pkg-compare",
+      "role": "MVP package COMPARE installed during sysgen",
+      "source_url": "https://github.com/MVS-sysgen/MVP/blob/4c004a599f6a49442fade63cdb3cc3a9e0fdf58a/packages/COMPARE",
+      "commit": "4c004a599f6a49442fade63cdb3cc3a9e0fdf58a",
+      "version": "1.11",
+      "tag": null,
+      "artifacts": [
+        {
+          "url": "https://raw.githubusercontent.com/MVS-sysgen/MVP/4c004a599f6a49442fade63cdb3cc3a9e0fdf58a/packages/COMPARE",
+          "sha256": "c861eae5527b40c3284c12e49b8e433f3e0be3de12766eb62c89657bccfeba3c"
+        }
+      ],
+      "license_spdx": "UNRESOLVED",
+      "license_evidence": "No license text found. Origin: CBT Tape File 296 (Bill Godfrey, Planning Research Corporation).",
+      "redistribution": "UNRESOLVED",
+      "patches": [],
+      "pinned_by": "dependency of CCOMPR; version from MVP cache@4c004a59; dependency closure from desc/ Depends:",
+      "verified_date": "2026-11-26",
+      "verified_by": "OSE-002 rework after review (coordinator session, high tier)",
+      "notes": "MVP package type JCL; size 179927 bytes (git blob, no line-ending conversion). Depends: none."
+    },
+    {
+      "name": "mvp-pkg-printoff",
+      "role": "MVP package PRINTOFF installed during sysgen",
+      "source_url": "https://github.com/MVS-sysgen/MVP/blob/4c004a599f6a49442fade63cdb3cc3a9e0fdf58a/packages/PRINTOFF",
+      "commit": "4c004a599f6a49442fade63cdb3cc3a9e0fdf58a",
+      "version": "1.0",
+      "tag": null,
+      "artifacts": [
+        {
+          "url": "https://raw.githubusercontent.com/MVS-sysgen/MVP/4c004a599f6a49442fade63cdb3cc3a9e0fdf58a/packages/PRINTOFF",
+          "sha256": "8c377b367bbadf75d699913e99e2d1b64b8c9cfa654e18194e051f63211564ca"
+        }
+      ],
+      "license_spdx": "UNRESOLVED",
+      "license_evidence": "Package text: 'COPYRIGHT = NONE'. Source: jaymoseley.com cbt_ware.",
+      "redistribution": "UNRESOLVED",
+      "patches": [],
+      "pinned_by": "dependency of CCOMPR; version from MVP cache@4c004a59; dependency closure from desc/ Depends:",
+      "verified_date": "2026-11-26",
+      "verified_by": "OSE-002 rework after review (coordinator session, high tier)",
+      "notes": "MVP package type JCL; size 225046 bytes (git blob, no line-ending conversion). Depends: none."
+    },
+    {
+      "name": "mvp-pkg-chkdsn",
+      "role": "MVP package CHKDSN installed during sysgen",
+      "source_url": "https://github.com/MVS-sysgen/MVP/blob/4c004a599f6a49442fade63cdb3cc3a9e0fdf58a/packages/CHKDSN",
+      "commit": "4c004a599f6a49442fade63cdb3cc3a9e0fdf58a",
+      "version": "1.0",
+      "tag": null,
+      "artifacts": [
+        {
+          "url": "https://raw.githubusercontent.com/MVS-sysgen/MVP/4c004a599f6a49442fade63cdb3cc3a9e0fdf58a/packages/CHKDSN",
+          "sha256": "8275c7b648fb4536e8add0705f1e5faaee74a6b71e5c4349b8a2b02d3d5f5eb7"
+        }
+      ],
+      "license_spdx": "UNRESOLVED",
+      "license_evidence": "Package text carries 'Copyright (C) <years> Larry Belmontes, Jr.' with an AS-IS disclaimer, a request to keep the author's name in modified versions, and a reference to the 'MVS 3.8J hobbyist public domain community'. No explicit grant to copy or redistribute.",
+      "redistribution": "UNRESOLVED",
+      "patches": [],
+      "pinned_by": "dependency of FINDSRCH; version from MVP cache@4c004a59; dependency closure from desc/ Depends:",
+      "verified_date": "2026-11-26",
+      "verified_by": "OSE-002 rework after review (coordinator session, high tier)",
+      "notes": "MVP package type JCL; size 95051 bytes (git blob, no line-ending conversion). Depends: MACLIB."
+    },
+    {
+      "name": "mvp-pkg-listdsj",
+      "role": "MVP package LISTDSJ installed during sysgen",
+      "source_url": "https://github.com/MVS-sysgen/MVP/blob/4c004a599f6a49442fade63cdb3cc3a9e0fdf58a/packages/LISTDSJ",
+      "commit": "4c004a599f6a49442fade63cdb3cc3a9e0fdf58a",
+      "version": "2.0",
+      "tag": null,
+      "artifacts": [
+        {
+          "url": "https://raw.githubusercontent.com/MVS-sysgen/MVP/4c004a599f6a49442fade63cdb3cc3a9e0fdf58a/packages/LISTDSJ",
+          "sha256": "0011fddd6b0b71a6af15836a5bb503d4b9c34905b9a97183f069f4a3301de3d0"
+        }
+      ],
+      "license_spdx": "UNRESOLVED",
+      "license_evidence": "Package text carries 'Copyright (C) <years> Larry Belmontes, Jr.' with an AS-IS disclaimer, a request to keep the author's name in modified versions, and a reference to the 'MVS 3.8J hobbyist public domain community'. No explicit grant to copy or redistribute.",
+      "redistribution": "UNRESOLVED",
+      "patches": [],
+      "pinned_by": "dependency of FINDSRCH; version from MVP cache@4c004a59; dependency closure from desc/ Depends:",
+      "verified_date": "2026-11-26",
+      "verified_by": "OSE-002 rework after review (coordinator session, high tier)",
+      "notes": "MVP package type JCL; size 443505 bytes (git blob, no line-ending conversion). Depends: MACLIB."
+    },
+    {
+      "name": "mvp-pkg-cutil00",
+      "role": "MVP package CUTIL00 installed during sysgen",
+      "source_url": "https://github.com/MVS-sysgen/MVP/blob/4c004a599f6a49442fade63cdb3cc3a9e0fdf58a/packages/CUTIL00",
+      "commit": "4c004a599f6a49442fade63cdb3cc3a9e0fdf58a",
+      "version": "1.1.5",
+      "tag": null,
+      "artifacts": [
+        {
+          "url": "https://raw.githubusercontent.com/MVS-sysgen/MVP/4c004a599f6a49442fade63cdb3cc3a9e0fdf58a/packages/CUTIL00",
+          "sha256": "73de97fdbcb5f2b967729e158f3a6e9a1fa69e13b582457a85443d341aa86826"
+        }
+      ],
+      "license_spdx": "UNRESOLVED",
+      "license_evidence": "Package text carries 'Copyright (C) <years> Larry Belmontes, Jr.' with an AS-IS disclaimer, a request to keep the author's name in modified versions, and a reference to the 'MVS 3.8J hobbyist public domain community'. No explicit grant to copy or redistribute.",
+      "redistribution": "UNRESOLVED",
+      "patches": [],
+      "pinned_by": "dependency of FINDSRCH; version from MVP cache@4c004a59; dependency closure from desc/ Depends:",
+      "verified_date": "2026-11-26",
+      "verified_by": "OSE-002 rework after review (coordinator session, high tier)",
+      "notes": "MVP package type JCL; size 640418 bytes (git blob, no line-ending conversion). Depends: MACLIB."
+    },
+    {
+      "name": "mvp-pkg-vtoc",
+      "role": "MVP package VTOC installed during sysgen",
+      "source_url": "https://github.com/MVS-sysgen/MVP/blob/4c004a599f6a49442fade63cdb3cc3a9e0fdf58a/packages/VTOC",
+      "commit": "4c004a599f6a49442fade63cdb3cc3a9e0fdf58a",
+      "version": "1.0",
+      "tag": null,
+      "artifacts": [
+        {
+          "url": "https://raw.githubusercontent.com/MVS-sysgen/MVP/4c004a599f6a49442fade63cdb3cc3a9e0fdf58a/packages/VTOC",
+          "sha256": "9ca1f9373e0a3ddc5bc181db5342a9ab5fca60a1dd0fefb73745191a2eb3ddc0"
+        }
+      ],
+      "license_spdx": "UNRESOLVED",
+      "license_evidence": "No license text found; author line 'R. F. MORSE, MIT INSTRUMENTATION LABORATORY 1968'. Source: jaymoseley.com cbt_ware.",
+      "redistribution": "UNRESOLVED",
+      "patches": [],
+      "pinned_by": "dependency of FINDSRCH; version from MVP cache@4c004a59; dependency closure from desc/ Depends:",
+      "verified_date": "2026-11-26",
+      "verified_by": "OSE-002 rework after review (coordinator session, high tier)",
+      "notes": "MVP package type JCL; size 613203 bytes (git blob, no line-ending conversion). Depends: none."
+    },
+    {
+      "name": "mvp-pkg-putcard",
+      "role": "MVP package PUTCARD installed during sysgen",
+      "source_url": "https://github.com/MVS-sysgen/MVP/blob/4c004a599f6a49442fade63cdb3cc3a9e0fdf58a/packages/PUTCARD",
+      "commit": "4c004a599f6a49442fade63cdb3cc3a9e0fdf58a",
+      "version": "1.0",
+      "tag": null,
+      "artifacts": [
+        {
+          "url": "https://raw.githubusercontent.com/MVS-sysgen/MVP/4c004a599f6a49442fade63cdb3cc3a9e0fdf58a/packages/PUTCARD",
+          "sha256": "a73e548eb7d3658a40f514f276ac0918f6c9a12e258ae37332e923668a41ccf9"
+        }
+      ],
+      "license_spdx": "UNRESOLVED",
+      "license_evidence": "From Xephon magazine (cbttape.org/xephon mvs9809.pdf); the package doc says the Xephon copyright 'no longer applies' and that permission to post was obtained from SDS. Second-hand statement, not verified.",
+      "redistribution": "UNRESOLVED",
+      "patches": [],
+      "pinned_by": "dependency of ISPOPT5; version from MVP cache@4c004a59; dependency closure from desc/ Depends:",
+      "verified_date": "2026-11-26",
+      "verified_by": "OSE-002 rework after review (coordinator session, high tier)",
+      "notes": "MVP package type JCL; size 15635 bytes (git blob, no line-ending conversion). Depends: MACLIB."
+    }
+  ],
+  "excluded": [
+    {
+      "name": "ufs370",
+      "source_url": "https://github.com/mvslovers/ufs370",
+      "observed_head": "f1f209a8d9852702162b442784c717c2cf0c15b6",
+      "reason": "Not installed by pinned sysgen or MVP. Superseded by UFSD: libufs is 'a drop-in replacement for ufs370', and UFSD is based on Rayborn's 'in-address-space UFS370 filesystem'. An in-address-space design conflicts with spec section 3 (one cross-address-space filesystem owner).",
+      "evidence": "grep -i ufs370 over sysgen@4746195d *.py *.conf README.md jcl/ and MVP cache: no hits; ufsd README@1a63bf52 l.6, l.99, l.106; ufs370 README@f1f209a8 (license MIT per API, not read).",
+      "revisit": "If OSE-005 finds UFSD unsuitable, re-evaluate UFS370 (it advertises symlinks and access control)."
+    },
+    {
+      "name": "docker-mvsce",
+      "source_url": "https://github.com/MVS-sysgen/docker-mvsce",
+      "observed_head": "e865cdb4cae91d6a184d778215776af09c772831",
+      "reason": "Optional runtime harness only (spec section 2); not the build host (ADR-0003). The upstream sysgen Dockerfile uses a mutable base image mainframed767/hercules:latest and an unpinned HercConsole clone.",
+      "evidence": "ADR-0003; sysgen@4746195d Docker/Dockerfile l.4, l.11.",
+      "revisit": "When an optional container harness is proposed."
+    }
+  ],
+  "pending_enforcement": []
+}
