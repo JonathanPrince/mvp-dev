@@ -1,6 +1,6 @@
 # mvp-dev: a reusable MVS/CE MVP package development platform
 
-Version 1.0.0. Extracted from the OSE project at commit `708ff6ad4a22e4b0e68ea928ce1ffc6b0eb996b5`; see `MANIFEST.json` for every file's source. Versioning, ownership and how OSE consumes releases: `docs/adr/0008-platform-version-and-ose-consumption.md` (semantic versioning). Repository: https://github.com/JonathanPrince/mvp-dev. Until the ADR-0008 cut-over is complete on the OSE side, each release here is an unedited export from OSE: fixes are made in OSE and released here under a new version.
+Version 1.0.1 (`CHANGELOG.md`). This repository is canonical for the platform: changes are made here and released as new versions (`docs/releasing.md`); every release's files and hashes are in `MANIFEST.json`. Versioning, ownership and how consumers such as OSE vendor a release: `docs/adr/0008-platform-version-and-ose-consumption.md`. The platform was first developed inside the OSE project; 1.0.0 is that export.
 
 Licence: MIT for the platform's own files (`LICENSE`). Third-party components are not included; they are fetched at their pins and keep their own licences (`THIRD-PARTY.md`).
 
@@ -29,6 +29,6 @@ Build a C program with the pinned cc370 toolchain, package it in the pinned MVP 
 | `make lease-status`, `make restore …` | guest leases and restore |
 
 ## Layout
-`scripts/` shared tooling; `examples/` the two packages; `upstream/` pins, manifests and patches of fetched components; `tests/` host and integration tests; `docs/` runbooks, the MVP research note and the platform's ADRs (numbering kept from OSE).
+`scripts/` shared tooling; `examples/` the two packages; `upstream/` pins, manifests and patches of fetched components; `tests/` host and integration tests; `docs/` runbooks, the MVP research note, the platform's ADRs (numbering kept from OSE) and `releasing.md`; `scripts/release/` the release manifest tool.
 
 See `HOSTS.md` for where it has been run, `LIMITATIONS.md` before relying on it, and `THIRD-PARTY.md` for components and their licence status.

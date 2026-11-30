@@ -4,7 +4,7 @@ Nothing below is copied into this repository. The build scripts fetch each compo
 
 Licence and redistribution status are copied from the lock. **UNRESOLVED means not yet established**; do not redistribute those components or anything built from them (such as guest DASD images) until it is resolved.
 
-## Guest and toolchain components (39)
+## Guest and toolchain components (38)
 | Component | Version | Commit | Licence (SPDX) | Redistribution | Source |
 |---|---|---|---|---|---|
 | sysgen | main@2026-11-17 (no release tag chosen) | `4746195d33d9` | UNRESOLVED | UNRESOLVED | https://github.com/MVS-sysgen/sysgen |
@@ -23,7 +23,6 @@ Licence and redistribution status are copied from the lock. **UNRESOLVED means n
 | cc370 | 1.6.3 | `802dde1c4336` | UNRESOLVED | UNRESOLVED | https://github.com/mvslovers/cc370 |
 | libc370 | 2.25.1 | `fcde4e88b3be` | BSD-2-Clause | permitted | https://github.com/mvslovers/libc370 |
 | maclib370 | 1.0.0 | `e85286a7cb99` | UNRESOLVED | UNRESOLVED | https://github.com/mvslovers/maclib370 |
-| mbt | 3.0.1 | `83fdb8769737` | UNRESOLVED | UNRESOLVED | https://github.com/mvslovers/mbt |
 | mvp-pkg-nje38 | 2.3.0 | `4c004a599f6a` | UNRESOLVED | UNRESOLVED | https://github.com/MVS-sysgen/MVP/blob/4c004a599f6a49442fade63cdb3cc3a9e0fdf58a/packages/NJE38 |
 | mvp-pkg-ispf | 2.2.0 | `4c004a599f6a` | UNRESOLVED | UNRESOLVED | https://github.com/MVS-sysgen/MVP/blob/4c004a599f6a49442fade63cdb3cc3a9e0fdf58a/packages/ISPF |
 | mvp-pkg-isptheme | 1.0 | `4c004a599f6a` | UNRESOLVED | UNRESOLVED | https://github.com/MVS-sysgen/MVP/blob/4c004a599f6a49442fade63cdb3cc3a9e0fdf58a/packages/ISPTHEME |
